@@ -1,0 +1,52 @@
+{
+  "model": {
+    "channels": [
+      64,
+      128,
+      256,
+      256
+    ],
+    "blocks": [
+      2,
+      4,
+      6,
+      4
+    ],
+    "growth": 16,
+    "stem_channels": 32,
+    "stem_kernel": 7,
+    "embedding": 192,
+    "depth": 4,
+    "heads": 8,
+    "ffn": 768,
+    "grid": 4,
+    "tokenization": "channel",
+    "shared_transformer": true,
+    "fusion": "all",
+    "hint_dim": 128,
+    "checkpoint_layers": true
+  },
+  "data": {
+    "size": 70,
+    "normalization": "positive_mean",
+    "canonical": true
+  },
+  "training": {
+    "lim_epochs": 60,
+    "gim_epochs": 60,
+    "lim_batch_size": 1,
+    "gim_batch_size": 2,
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "patience": 10,
+    "alpha": 0.5,
+    "hint_weight": 0.5,
+    "temperature": 1.0,
+    "self_distillation": true,
+    "amp": true,
+    "workers": 0,
+    "accumulation": 4,
+    "seed": 42
+  },
+  "notes": "Reduced-size development configuration preserving the final topology: channel tokens, shared Transformer applied to four scales, one GIM head, and five MMCF outputs. Not manuscript-size."
+}

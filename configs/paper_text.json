@@ -1,0 +1,52 @@
+{
+  "model": {
+    "channels": [
+      256,
+      512,
+      1024,
+      1024
+    ],
+    "blocks": [
+      6,
+      12,
+      24,
+      16
+    ],
+    "growth": 32,
+    "stem_channels": 64,
+    "stem_kernel": 7,
+    "embedding": 1728,
+    "depth": 12,
+    "heads": 8,
+    "ffn": 2048,
+    "grid": 12,
+    "tokenization": "channel",
+    "shared_transformer": true,
+    "fusion": "all",
+    "hint_dim": 256,
+    "checkpoint_layers": true
+  },
+  "data": {
+    "size": 70,
+    "normalization": "positive_mean",
+    "canonical": true
+  },
+  "training": {
+    "lim_epochs": 100,
+    "gim_epochs": 100,
+    "lim_batch_size": 4,
+    "gim_batch_size": 16,
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "patience": 15,
+    "alpha": 0.5,
+    "hint_weight": 0.5,
+    "temperature": 1.0,
+    "self_distillation": true,
+    "amp": true,
+    "workers": 0,
+    "accumulation": 1,
+    "seed": 42
+  },
+  "notes": "Finalized implementation: channel tokens Ck x 1728; one shared 12-layer Transformer is applied independently to each of four scales; the four class-token embeddings are averaged and passed to one GIM classifier. MMCF averages four LIM classifier probabilities plus one GIM probability. The paper did not report several low-level CNN/projection details; see IMPLEMENTATION_NOTES.md."
+}

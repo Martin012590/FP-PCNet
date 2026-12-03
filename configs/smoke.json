@@ -1,0 +1,46 @@
+{
+  "model": {
+    "channels": [
+      16,
+      32,
+      64,
+      64
+    ],
+    "blocks": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "growth": 8,
+    "stem_channels": 8,
+    "stem_kernel": 7,
+    "embedding": 32,
+    "depth": 1,
+    "heads": 4,
+    "ffn": 64,
+    "grid": 2,
+    "tokenization": "channel",
+    "hint_dim": 16,
+    "dropout": 0.0,
+    "shared_transformer": true,
+    "fusion": "all"
+  },
+  "data": {
+    "size": 70,
+    "normalization": "positive_mean",
+    "canonical": true
+  },
+  "training": {
+    "lim_epochs": 1,
+    "gim_epochs": 1,
+    "lim_batch_size": 1,
+    "gim_batch_size": 1,
+    "lr": 0.0001,
+    "patience": 1,
+    "amp": true,
+    "workers": 0,
+    "seed": 42
+  },
+  "notes": "Minimal functional configuration preserving the final topology. Not a trained diagnostic model."
+}
